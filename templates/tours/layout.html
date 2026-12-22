@@ -1,0 +1,242 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>MYTOUR</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="keywords" content="India tours, Odisha, Tamil Nadu, Rajasthan, Goa, Kerala, Uttar Pradesh, Ladakh, Jharkhand, West Bengal">
+    <meta name="description" content="Compare MYTOUR destination guides and tour packages across nine Indian states and regions. Review trip lengths and estimated prices, then manage your booking from your account.">
+
+    <!-- Shared typeface for MYTOUR page content -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+
+    <!-- Icons used by the navigation, forms, and travel cards -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Main visual system and responsive page styles -->
+    <link href="{% static 'css/style.css' %}?v=20261221-2" rel="stylesheet">
+</head>
+
+<body>
+    <div class="u-container-fluid u-position-relative mytour-nav-bar mytour-modern-header mytour-clean-header u-p-0">
+        <nav class="u-navbar u-navbar-expand-lg u-navbar-light u-py-3 u-py-lg-0 u-pl-3 u-pl-lg-5 u-w-100 u-flex-nowrap" style="z-index: 9;" aria-label="Primary navigation">
+                <a href="{% url 'home' %}" class="mytour-brand mytour-brand--nav" aria-label="MYTOUR home">
+                    <span class="mytour-brand-mark">
+                        <img src="{% static 'img/mytour-logo.svg' %}" alt="MYTOUR travel logo">
+                    </span>
+                    <span class="mytour-brand-copy">
+                        <span class="mytour-brand-name">MY<span>TOUR</span></span>
+                        <span class="mytour-brand-tagline">TRAVEL · INDIA</span>
+                    </span>
+                </a>
+                <button type="button" class="u-navbar-toggler" data-mytour-toggle="collapse" data-mytour-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="u-navbar-toggler-icon"></span>
+                </button>
+                <div class="u-collapse u-navbar-collapse u-justify-content-between u-px-3 u-flex-nowrap" id="navbarCollapse" style="min-width: 0;">
+                    <div class="u-navbar-nav u-ml-auto u-py-0 u-flex-nowrap">
+                        <a href="{% url 'home' %}" class="u-nav-item u-nav-link{% if request.resolver_match.url_name == 'home' %} u-active{% endif %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a>
+                        <a href="{% url 'about' %}" class="u-nav-item u-nav-link{% if request.resolver_match.url_name == 'about' %} u-active{% endif %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>About</a>
+                        <a href="{% url 'destination' %}" class="u-nav-item u-nav-link{% if request.resolver_match.url_name == 'destination' or request.resolver_match.url_name == 'destination_detail' %} u-active{% endif %}"{% if request.resolver_match.url_name == 'destination' or request.resolver_match.url_name == 'destination_detail' %} aria-current="page"{% endif %}>Destination</a>
+                        <a href="{% url 'tour_packages' %}" class="u-nav-item u-nav-link{% if request.resolver_match.url_name == 'tour_packages' %} u-active{% endif %}"{% if request.resolver_match.url_name == 'tour_packages' %} aria-current="page"{% endif %}>Tour Packages</a>
+                        <div class="u-nav-item u-dropdown{% if request.resolver_match.url_name == 'travel_ideas' or request.resolver_match.url_name == 'trip_planning_guide' or request.resolver_match.url_name == 'traveler_notes' %} u-active{% endif %}">
+                            <a href="#" class="u-nav-link u-dropdown-toggle{% if request.resolver_match.url_name == 'travel_ideas' or request.resolver_match.url_name == 'trip_planning_guide' or request.resolver_match.url_name == 'traveler_notes' %} u-active{% endif %}" data-mytour-toggle="dropdown" aria-expanded="false">Pages</a>
+                            <div class="u-dropdown-menu mytour-pages-dropdown-menu u-border-0 u-m-0">
+                                <a href="{% url 'travel_ideas' %}" class="u-dropdown-item">Travel Ideas</a>
+                                <a href="{% url 'trip_planning_guide' %}" class="u-dropdown-item">Trip Planning Guide</a>
+                                <a href="{% url 'traveler_notes' %}" class="u-dropdown-item">Traveler Notes</a>
+                            </div>
+                        </div>
+                        <a href="{% url 'faq' %}" class="u-nav-item u-nav-link{% if request.resolver_match.url_name == 'faq' %} u-active{% endif %}"{% if request.resolver_match.url_name == 'faq' %} aria-current="page"{% endif %}>FAQ</a>
+                        <a href="{% url 'contact' %}" class="u-nav-item u-nav-link{% if request.resolver_match.url_name == 'contact' %} u-active{% endif %}"{% if request.resolver_match.url_name == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+                    </div>
+
+                    <div class="u-ml-lg-3">
+                {% if user.is_authenticated %}
+                <!-- Links for the signed-in traveler -->
+                    <div class="u-dropdown">
+
+                        <button class="u-btn mytour-welcome-dropdown-button u-dropdown-toggle" type="button" data-mytour-toggle="dropdown" aria-expanded="false">
+                        Welcome, {{ user.username }}
+                        </button>
+
+                        <div class="u-dropdown-menu mytour-user-dropdown-menu">
+                            <a class="u-dropdown-item" href="{% url 'profile' %}">My Profile</a>        
+                            <a class="u-dropdown-item" href="{% url 'change_password' %}">Change Password</a>
+                            <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="u-dropdown-item">Logout</button>
+                            </form>
+                        </div>
+
+                    </div>
+                {% else %}
+
+                <!-- Sign-in dialog for visitors without an active session -->
+                <button class="u-btn mytour-sign-in-button js-open-modal" type="button" data-modal-id="signinModal">Sign In</button>
+                <div id="signinModal" class="mytour-popup-overlay">
+                    <div class="mytour-popup-box">
+                    <button class="mytour-btn-close-popup js-close-modal" type="button" data-modal-id="signinModal" aria-label="Close sign in">&times;</button>
+                    <h2>Sign In</h2>
+                        <form method="POST" action="{% url 'login' %}">
+                            {% csrf_token %}
+                            {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+                            <input type="text" name="username" placeholder="Username / Email / Phone" required>
+                            <input type="password" name="password" placeholder="Password" required>
+                            <button type="submit" class="mytour-login-btn">Login</button>
+                            {% if messages %}
+                            {% for message in messages %}
+                                {% if 'login' in message.tags %}
+                                <div class="u-alert {% if 'success' in message.tags %}u-alert-success{% else %}u-alert-danger{% endif %}">{{ message }}</div>
+                                    {% endif %}
+                                {% endfor %}
+                            {% endif %}
+
+                            <div class="mytour-mt-set">
+                                <p class="mytour-mt-02">New here?
+                                    <a href="#registerModal" class="js-switch-modal" data-close-modal-id="signinModal" data-open-modal-id="registerModal">Create an account</a>
+                                </p>
+                                <p class="mytour-mt-03">
+                                    <a href="{% url 'password_reset' %}">Forgot your password?</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endif %}
+                    </div>
+                </div>
+        </nav>
+    </div>
+
+    <div id="registerModal" class="mytour-popup-overlay">
+        <div class="u-container mytour-registration-popup">
+            <div class="u-row u-justify-content-center">
+                <div class="u-col-lg-5">
+                    <div class="u-card mytour-registration-card u-border-0">
+                        <button class="mytour-btn-close-popup js-close-modal" type="button" data-modal-id="registerModal" aria-label="Close registration">&times;</button>
+                        <div class="u-card-header u-bg-primary u-text-center u-p-4">
+                            <h1 class="u-text-white u-m-0">Create account</h1>
+                        </div>
+                        <div class="u-card-body u-rounded-bottom u-bg-white u-p-5">
+                            <form method="POST" action="{% url 'register' %}">
+                                {% csrf_token %}
+                                {% if messages %}
+                                    {% for message in messages %}
+                                        {% if 'register' in message.tags %}
+                                            <div class="u-alert {% if 'success' in message.tags %}u-alert-success{% else %}u-alert-danger{% endif %}">{{ message }}</div>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endif %}
+                                <div class="u-form-group">
+                                    <input type="text" class="u-form-control u-p-4" name="name" placeholder="Enter your name" required>
+                                </div>
+                                <div class="u-form-group">
+                                    <input type="text" class="u-form-control u-p-4" name="username" placeholder="Enter username" required>
+                                </div>
+                                <div class="u-form-group">
+                                    <input type="tel" inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian phone number." maxlength="10" class="u-form-control u-p-4" name="phone" placeholder="10-digit phone number" required>
+                                </div>
+                                <div class="u-form-group">
+                                    <input type="email" class="u-form-control u-p-4" name="email" placeholder="Enter email" required>
+                                </div>
+                                <div class="u-form-group">
+                                    <input type="password" class="u-form-control u-p-4" name="password1" placeholder="Your password" required>
+                                </div>
+                                <div class="u-form-group">
+                                    <input type="password" class="u-form-control u-p-4" name="password2" placeholder="Your confirm password" required>
+                                </div>
+                                <div>
+                                    <button class="u-btn u-btn-primary u-btn-block u-py-3" type="submit">Sign Up Now</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% if 'login' in message.tags %}
+                <span class="js-auto-open-modal" data-modal-id="signinModal" hidden></span>
+            {% elif 'register' in message.tags %}
+                <span class="js-auto-open-modal" data-modal-id="registerModal" hidden></span>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% if request.GET.signin %}
+        <span class="js-auto-open-modal" data-modal-id="signinModal" hidden></span>
+    {% endif %}
+
+    {% block page_header %}{% endblock %}
+
+    {% block booking_section %}{% endblock %}
+
+    {% block content %}
+
+    {% endblock %}
+
+
+    <!-- Shared footer with the MYTOUR summary, site links, and social channels -->
+    <footer class="mytour-site-footer">
+        <div class="mytour-site-footer__grid">
+            <section class="mytour-site-footer__section mytour-site-footer__brand-column">
+                <a href="{% url 'home' %}" class="mytour-brand mytour-brand--footer" aria-label="MYTOUR home">
+                    <span class="mytour-brand-mark">
+                        <img src="{% static 'img/mytour-logo-footer.svg' %}" alt="MYTOUR travel logo">
+                    </span>
+                    <span class="mytour-brand-copy">
+                        <span class="mytour-brand-name">MY<span>TOUR</span></span>
+                        <span class="mytour-brand-tagline">TRAVEL · INDIA</span>
+                    </span>
+                </a>
+                <p>Discover destinations, compare tour packages, and manage your next India journey in one place.</p>
+            </section>
+            <section class="mytour-site-footer__section mytour-site-footer__explore-column">
+                <h2 class="mytour-site-footer__heading">Quick Links</h2>
+                <nav class="mytour-site-footer__link-columns" aria-label="Explore MYTOUR">
+                    <div class="mytour-site-footer__link-list">
+                        <a class="mytour-site-footer__link" href="{% url 'about' %}">About</a>
+                        <a class="mytour-site-footer__link" href="{% url 'destination' %}">Destination</a>
+                        <a class="mytour-site-footer__link" href="{% url 'tour_packages' %}">Tour Packages</a>
+                    </div>
+                    <div class="mytour-site-footer__link-list">
+                        <a class="mytour-site-footer__link" href="{% url 'contact' %}">Contact</a>
+                        <a class="mytour-site-footer__link" href="{% url 'traveler_notes' %}">Traveler Notes</a>
+                        <a class="mytour-site-footer__link" href="{% url 'travel_ideas' %}">Travel Ideas</a>
+                    </div>
+                </nav>
+            </section>
+            <section class="mytour-site-footer__section mytour-site-footer__contact-column">
+                <h2 class="mytour-site-footer__heading">Contact Us</h2>
+                <p>Need help planning or managing a booking?</p>
+                <a class="mytour-site-footer__inline-link mytour-site-footer__contact-link" href="{% url 'contact' %}">
+                    <i class="fa fa-envelope" aria-hidden="true"></i>Send us a message
+                </a>
+            </section>
+            <section class="mytour-site-footer__section mytour-site-footer__social-column">
+                <h2 class="mytour-site-footer__heading mytour-site-footer__social-heading">Follow Us</h2>
+                <div class="mytour-site-footer__social-links">
+                    <a class="mytour-site-footer__social-link" href="https://x.com/" aria-label="Follow MYTOUR on X"><i class="fa-brands fa-square-x-twitter" aria-hidden="true"></i></a>
+                    <a class="mytour-site-footer__social-link" href="https://www.facebook.com/" aria-label="Follow MYTOUR on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a class="mytour-site-footer__social-link" href="https://in.linkedin.com/" aria-label="Follow MYTOUR on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a class="mytour-site-footer__social-link" href="https://www.instagram.com/" aria-label="Follow MYTOUR on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                </div>
+            </section>
+        </div>
+    </footer>
+
+
+    <!-- Floating control that returns the visitor to the page top -->
+    <a href="#" class="u-btn u-btn-lg u-btn-primary mytour-btn-lg-square mytour-back-to-top"><i class="fa-solid fa-up-long"></i></a>
+
+
+    <!-- Native page interactions for MYTOUR navigation and content -->
+    <script src="{% static 'js/main.js' %}?v=20261221-1"></script>
+</body>
+
+</html>

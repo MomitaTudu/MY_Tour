@@ -1,0 +1,143 @@
+{% extends 'tours/layout.html' %}
+
+{% block content %}
+
+<div class="u-container-fluid mytour-profile-page u-py-5">
+  <div class="u-container">
+    <header class="mytour-profile-page-header">
+      <div class="mytour-profile-page-heading">
+        <div class="mytour-profile-page-avatar" aria-hidden="true">
+          <i class="fa fa-user"></i>
+        </div>
+        <div>
+          <span class="mytour-profile-page-eyebrow">MYTOUR account</span>
+          <h1>Welcome, {{ user.first_name|default:user.username }}</h1>
+          <p>Manage your personal details and keep track of your trips.</p>
+        </div>
+      </div>
+      <a href="{% url 'edit_profile' %}" class="u-btn u-btn-primary mytour-profile-edit-button">
+        <i class="fa fa-pen u-mr-2" aria-hidden="true"></i>Edit profile
+      </a>
+    </header>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="u-alert {% if 'error' in message.tags %}u-alert-danger{% else %}u-alert-success{% endif %}"
+             role="status">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="u-row">
+      <div class="u-col-lg-4 u-mb-4">
+        <section class="mytour-profile-panel mytour-profile-info-panel u-h-100">
+          <div class="mytour-profile-panel-heading">
+            <span class="mytour-profile-panel-icon" aria-hidden="true">
+              <i class="fa fa-id-card"></i>
+            </span>
+            <div>
+              <h2>Personal details</h2>
+              <p>Your account information</p>
+            </div>
+          </div>
+
+          <dl class="mytour-profile-details">
+            <dt>Full name</dt>
+            <dd>{{ user.get_full_name|default:user.username }}</dd>
+
+            <dt>Username</dt>
+            <dd>{{ user.username }}</dd>
+
+            <dt>Email address</dt>
+            <dd>{{ user.email|default:"Not added" }}</dd>
+
+            <dt>Phone number</dt>
+            <dd>{{ user.profile.phone|default:"Not added" }}</dd>
+          </dl>
+        </section>
+      </div>
+
+      <div class="u-col-lg-8 u-mb-4">
+        <section class="mytour-profile-panel mytour-profile-bookings-panel">
+          <div class="mytour-profile-panel-heading mytour-profile-bookings-heading">
+            <div>
+              <h2>Your bookings</h2>
+              <p>Review and manage your upcoming trips.</p>
+            </div>
+            <span class="mytour-profile-booking-count">
+              {{ bookings|length }} booking{{ bookings|length|pluralize }}
+            </span>
+          </div>
+
+          {% if bookings %}
+            <div class="u-table-responsive">
+              <table class="u-table mytour-profile-bookings-table u-mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Tour package</th>
+                    <th scope="col">Destination</th>
+                    <th scope="col">Travel date</th>
+                    <th scope="col">Travelers</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Payment</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for booking in bookings %}
+                    <tr>
+                      <td class="mytour-profile-package-name">{{ booking.tour_name }}</td>
+                      <td>{{ booking.destination }}</td>
+                      <td>{{ booking.booking_date|date:"d M Y" }}</td>
+                      <td>{{ booking.guests }}</td>
+                      <td>
+                        <span class="mytour-profile-status {% if booking.status == 'Cancelled' %}mytour-is-cancelled{% else %}mytour-is-confirmed{% endif %}">
+                          {{ booking.status }}
+                        </span>
+                      </td>
+                      <td>
+                        <span class="mytour-profile-status {% if booking.payment_status == 'Paid' %}mytour-is-confirmed{% else %}mytour-is-pending{% endif %}">
+                          {{ booking.payment_status }}
+                        </span>
+                      </td>
+                      <td class="mytour-profile-booking-actions">
+                        {% if booking.status != 'Cancelled' and booking.status != 'Completed' %}
+                          {% if booking.payment_status != 'Paid' %}
+                            <a href="{% url 'payment' booking.id %}" class="u-btn u-btn-sm u-btn-primary">Pay now</a>
+                          {% endif %}
+                          <a href="{% url 'cancel_booking' booking.id %}"
+                             class="u-btn u-btn-sm u-btn-outline-danger"
+                             data-confirm="Are you sure you want to cancel this booking?">Cancel</a>
+                        {% elif booking.status == 'Completed' %}
+                          {% if booking.traveler_note %}
+                            <p class="u-mb-0">
+                              {% if booking.traveler_note.rating %}<strong>Rating:</strong> {{ booking.traveler_note.rating }}/5<br>{% endif %}
+                              <strong>Your review:</strong> {{ booking.traveler_note.note }}
+                            </p>
+                          {% else %}
+                            <a href="{% url 'write_traveler_note' booking.id %}"
+                               class="u-btn u-btn-sm u-btn-primary">Write a review</a>
+                          {% endif %}
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="mytour-profile-empty-state">
+              <span class="mytour-profile-empty-icon" aria-hidden="true">
+                <i class="fa fa-suitcase-rolling"></i>
+              </span>
+              <h3>No trips booked yet</h3>
+              <p>Your tour bookings will appear here once you book a trip.</p>
+              <a href="{% url 'book_tour' %}" class="u-btn u-btn-primary">Book a tour</a>
+            </div>
+          {% endif %}
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'tours/layout.html' %}
+{% block content %}
+<div class="u-container-fluid mytour-page-header">
+    <div class="u-container">
+        <div class="u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+            <h3 class="u-display-4 u-text-white u-text-uppercase">Travel Ideas</h3>
+            <a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+        </div>
+    </div>
+</div>
+
+<section class="u-container-fluid u-py-5 mytour-travel-ideas-section">
+    <div class="u-container u-py-4">
+        <header class="u-text-center u-mb-5">
+            <h5 class="u-text-primary u-text-uppercase u-text-center">Travel Ideas</h5>
+            <h1>Use these notes to shape your next Indian trip</h1>
+            <p class="u-mb-0 mytour-travel-ideas-intro">Practical ideas for choosing a destination, planning your days, and getting ready to go.</p>
+        </header>
+        <div class="u-row">
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <article class="mytour-blog-item u-bg-white u-h-100">
+                    <div class="mytour-journal-card-art mytour-journal-card-art--destination" aria-hidden="true"><i class="fa fa-map-marked-alt"></i><span>MYTOUR / DESTINATION GUIDE</span></div>
+                    <div class="u-p-4">
+                        <span class="u-text-primary u-text-uppercase u-small">Choose a destination</span>
+                        <h2 class="u-h5 u-mt-2">Choose a region before you choose a route</h2>
+                        <p>Compare the places available on MYTOUR and choose the pace, scenery, and experiences that suit you.</p>
+                        <a href="{% url 'trip_planning_guide' %}#destination-choice" class="u-font-weight-bold">Read the guide <i class="fa fa-arrow-right u-ml-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <article class="mytour-blog-item u-bg-white u-h-100">
+                    <div class="mytour-journal-card-art mytour-journal-card-art--planning" aria-hidden="true"><i class="fa fa-route"></i><span>MYTOUR / TRIP PLANNING</span></div>
+                    <div class="u-p-4">
+                        <span class="u-text-primary u-text-uppercase u-small">Plan your days</span>
+                        <h2 class="u-h5 u-mt-2">Leave room for the journey</h2>
+                        <p>Use the package details to shape a comfortable itinerary, with time for both planned activities and a slower day.</p>
+                        <a href="{% url 'trip_planning_guide' %}#trip-plan" class="u-font-weight-bold">Read the guide <i class="fa fa-arrow-right u-ml-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <article class="mytour-blog-item u-bg-white u-h-100">
+                    <div class="mytour-journal-card-art mytour-journal-card-art--checklist" aria-hidden="true"><i class="fa fa-clipboard-check"></i><span>MYTOUR / BEFORE YOU GO</span></div>
+                    <div class="u-p-4">
+                        <span class="u-text-primary u-text-uppercase u-small">Before you go</span>
+                        <h2 class="u-h5 u-mt-2">Make the practical details easy</h2>
+                        <p>Review your booking, travel dates, and contact information before departure so the important details are at hand.</p>
+                        <a href="{% url 'trip_planning_guide' %}#before-you-go" class="u-font-weight-bold">Read the guide <i class="fa fa-arrow-right u-ml-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <div class="u-text-center u-mt-2">
+            <a class="u-btn u-btn-primary u-px-4 u-py-2" href="{% url 'tour_packages' %}">Explore tour packages</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

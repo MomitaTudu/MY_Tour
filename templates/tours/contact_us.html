@@ -1,0 +1,40 @@
+{% extends 'tours/layout.html' %}
+
+{% block content %}
+<section class="u-container-fluid mytour-contact-page u-py-5">
+    <div class="u-container u-py-lg-4">
+        <div class="mytour-contact-form-wrap u-mx-auto">
+            <h1 class="mytour-contact-title">Contact us</h1>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="u-alert u-alert-success" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" class="mytour-contact-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="u-alert u-alert-danger" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <div class="u-form-group">
+                    <label for="{{ form.name.id_for_label }}">Your name</label>
+                    {{ form.name }}
+                    {% for error in form.name.errors %}<div class="mytour-contact-field-error">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="u-form-group">
+                    <label for="{{ form.email.id_for_label }}">Email address</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}<div class="mytour-contact-field-error">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="u-form-group">
+                    <label for="{{ form.message.id_for_label }}">Message</label>
+                    {{ form.message }}
+                    {% for error in form.message.errors %}<div class="mytour-contact-field-error">{{ error }}</div>{% endfor %}
+                </div>
+                <button class="u-btn mytour-contact-submit-button" type="submit">Send message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

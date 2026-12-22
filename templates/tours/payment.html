@@ -1,0 +1,52 @@
+{% extends 'tours/layout.html' %}
+
+{% load humanize %}
+
+{% block content %}
+
+
+<div class="u-container-fluid mytour-payment-page u-py-5">
+  <div class="u-container">
+    <div class="u-row u-justify-content-center">
+      <div class="u-col-lg-8 u-col-md-10">
+        <section class="mytour-payment-form-card">
+          <div class="mytour-payment-form-heading">
+            <span class="mytour-payment-form-eyebrow">Demo checkout</span>
+            <h1>Confirm demo payment</h1>
+            <p>Review your booking and estimated total before confirming.</p>
+          </div>
+
+          <div class="mytour-payment-booking-summary">
+            <h2>Your booking</h2>
+            <dl class="u-row u-mb-0">
+              <dt class="u-col-sm-4">Tour package</dt>
+              <dd class="u-col-sm-8">{{ booking.tour_name }}</dd>
+              <dt class="u-col-sm-4">Destination</dt>
+              <dd class="u-col-sm-8">{{ booking.destination }}</dd>
+              <dt class="u-col-sm-4">Travel date</dt>
+              <dd class="u-col-sm-8">{{ booking.booking_date|date:"F j, Y" }}</dd>
+              <dt class="u-col-sm-4">Travelers</dt>
+              <dd class="u-col-sm-8">{{ booking.guests }}</dd>
+              <dt class="u-col-sm-4">Estimated total</dt>
+              <dd class="u-col-sm-8">₹{{ payment_amount|intcomma }}</dd>
+            </dl>
+          </div>
+
+          <div class="u-alert u-alert-warning mytour-payment-demo-notice" role="note">
+            This is a demo checkout only. No real payment is processed; do not enter real card details. No card or bank details are needed.
+          </div>
+
+          <form method="POST" class="mytour-payment-form">
+            {% csrf_token %}
+            <button type="submit" class="u-btn u-btn-primary mytour-payment-submit">
+              Confirm demo payment
+            </button>
+            <a class="mytour-payment-back-link" href="{% url 'profile' %}">Back to my bookings</a>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

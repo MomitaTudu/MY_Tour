@@ -1,0 +1,31 @@
+{% extends 'tours/layout.html' %}
+
+{% block page_header %}
+<div class="u-container-fluid mytour-page-header">
+    <div class="u-container">
+        <div class="u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+            <h1 class="u-display-4 u-text-white u-text-uppercase">Frequently Asked Questions</h1>
+            <a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="u-container-fluid u-py-5 mytour-home-faq-section">
+    <div class="u-container u-py-4">
+        <div class="u-text-center u-mb-4">
+            <p class="u-text-primary u-text-uppercase">FAQ</p>
+            <h2>Trip and booking questions</h2>
+            <p class="mytour-home-faq-intro">Answers about destinations, package prices, bookings, and reviews.</p>
+        </div>
+        <div id="faqList" class="mytour-home-faq-list">
+            <article class="mytour-faq-item"><div class="mytour-faq-header"><button class="mytour-faq-question u-w-100 u-d-flex u-justify-content-between u-align-items-center collapsed" type="button" data-mytour-toggle="collapse" data-mytour-target="#faqAnswer1" data-mytour-parent="#faqList" aria-expanded="false"><span>What destinations can I explore on MYTOUR?</span><i class="fa fa-chevron-down" aria-hidden="true"></i></button></div><div id="faqAnswer1" class="u-collapse mytour-faq-answer"><p>Browse guides for Odisha, Tamil Nadu, Rajasthan, Goa, Kerala, Uttar Pradesh, Ladakh, Jharkhand, and West Bengal.</p></div></article>
+            <article class="mytour-faq-item"><div class="mytour-faq-header"><button class="mytour-faq-question u-w-100 u-d-flex u-justify-content-between u-align-items-center collapsed" type="button" data-mytour-toggle="collapse" data-mytour-target="#faqAnswer2" data-mytour-parent="#faqList" aria-expanded="false"><span>How do I compare tour packages?</span><i class="fa fa-chevron-down" aria-hidden="true"></i></button></div><div id="faqAnswer2" class="u-collapse mytour-faq-answer"><p>Use the destination and experience filters, then compare the listed trip lengths and estimated prices.</p></div></article>
+            <article class="mytour-faq-item"><div class="mytour-faq-header"><button class="mytour-faq-question u-w-100 u-d-flex u-justify-content-between u-align-items-center collapsed" type="button" data-mytour-toggle="collapse" data-mytour-target="#faqAnswer3" data-mytour-parent="#faqList" aria-expanded="false"><span>Do I need an account to book a tour?</span><i class="fa fa-chevron-down" aria-hidden="true"></i></button></div><div id="faqAnswer3" class="u-collapse mytour-faq-answer"><p>Sign in or create an account to submit a booking request and manage it from your profile.</p></div></article>
+            <article class="mytour-faq-item"><div class="mytour-faq-header"><button class="mytour-faq-question u-w-100 u-d-flex u-justify-content-between u-align-items-center collapsed" type="button" data-mytour-toggle="collapse" data-mytour-target="#faqAnswer4" data-mytour-parent="#faqList" aria-expanded="false"><span>Are package prices final?</span><i class="fa fa-chevron-down" aria-hidden="true"></i></button></div><div id="faqAnswer4" class="u-collapse mytour-faq-answer"><p>Prices are estimates per person. Final costs can vary by season, accommodation, and group size.</p></div></article>
+            <article class="mytour-faq-item"><div class="mytour-faq-header"><button class="mytour-faq-question u-w-100 u-d-flex u-justify-content-between u-align-items-center collapsed" type="button" data-mytour-toggle="collapse" data-mytour-target="#faqAnswer5" data-mytour-parent="#faqList" aria-expanded="false"><span>When can I leave a review?</span><i class="fa fa-chevron-down" aria-hidden="true"></i></button></div><div id="faqAnswer5" class="u-collapse mytour-faq-answer"><p>You can share a review from your profile after a booking is marked complete.</p></div></article>
+        </div>
+    </div>
+</section>
+{% endblock %}

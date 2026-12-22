@@ -1,0 +1,18 @@
+{% extends 'tours/layout.html' %}
+
+{% block content %}
+
+
+    <div class="u-container-fluid mytour-page-header">
+        <div class="u-container">
+            <div class="u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+                <h3 class="u-display-4 u-text-white u-text-uppercase">Traveler Notes</h3>
+            <a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+            </div>
+        </div>
+    </div>
+
+
+    {% include "tours/partials/traveler_notes.html" %}
+
+{% endblock %}

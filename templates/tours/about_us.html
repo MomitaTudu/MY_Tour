@@ -1,0 +1,112 @@
+{% extends 'tours/layout.html' %}
+
+{% block page_header %}
+    <div class="u-container-fluid mytour-page-header">
+        <div class="u-container">
+            <div class="u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+                <h3 class="u-display-4 u-text-white u-text-uppercase">About MYTOUR</h3>
+                <p class="mytour-about-header-copy u-text-white u-mb-0">A clearer way to compare trips across India.</p>
+                <a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block content %}
+<div class="u-container-fluid u-py-5 mytour-about-page-intro">
+    <div class="u-container u-pt-5">
+        <div class="mytour-about-page-story">
+            <h5 class="u-text-primary u-text-uppercase u-text-center">About MYTOUR</h5>
+            <h1 class="u-mb-3">One place to compare trips across India</h1>
+            <p>MYTOUR brings together destination guides and a searchable tour catalogue for Odisha, Tamil Nadu, Rajasthan, Goa, Kerala, Uttar Pradesh, Ladakh, Jharkhand, and West Bengal. Each guide links to packages for that state.</p>
+            <p>Compare package lengths and estimated per-person prices, then submit a booking request through your account. From your profile, you can check its status, use available booking actions, and share a review after the trip is marked complete.</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="u-container-fluid u-py-5 mytour-feature-section">
+    <div class="u-container u-pt-4 u-pb-3">
+        <div class="u-text-center u-mb-5">
+            <h5 class="u-text-primary u-text-uppercase u-text-center">How MYTOUR Works</h5>
+            <h2>Your route through the site</h2>
+        </div>
+        <div class="u-row">
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <div class="mytour-feature-item mytour-feature-item--sky u-h-100">
+                    <div class="mytour-feature-icon">
+                        <i class="fa fa-map-marked-alt" aria-hidden="true"></i>
+                    </div>
+                    <h5>Browse by State</h5>
+                    <p>Read a short guide to each listed destination and follow its links to matching packages.</p>
+                </div>
+            </div>
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <div class="mytour-feature-item mytour-feature-item--teal u-h-100">
+                    <div class="mytour-feature-icon">
+                        <i class="fa fa-list-alt" aria-hidden="true"></i>
+                    </div>
+                    <h5>Compare Package Details</h5>
+                    <p>Use destination and experience filters to compare available trip lengths and estimated prices.</p>
+                </div>
+            </div>
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <div class="mytour-feature-item mytour-feature-item--indigo u-h-100">
+                    <div class="mytour-feature-icon">
+                        <i class="fa fa-user-circle" aria-hidden="true"></i>
+                    </div>
+                    <h5>Keep Your Booking Handy</h5>
+                    <p>Your profile brings your booking details and current status together after you submit the form.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="u-container-fluid u-py-5 mytour-about-services-section">
+    <div class="u-container u-pt-5 u-pb-3">
+        <div class="u-text-center u-mb-3 u-pb-3">
+            <h5 class="u-text-primary u-text-uppercase u-text-center">On This Site</h5>
+            <h1>Tools for planning your trip</h1>
+        </div>
+        <div class="u-row">
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <div class="mytour-service-item mytour-service-item--sky u-bg-white u-text-center u-mb-2 u-py-5 u-px-4 u-h-100">
+                    <i class="fa fa-2x fa-route u-mx-auto u-mb-4"></i>
+                    <h5 class="u-mb-2">Destination Guides</h5>
+                    <ul>
+                        <li>Explore nine Indian states and regions.</li>
+                        <li>Read highlights for each destination.</li>
+                        <li>Open package options from the state page.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <div class="mytour-service-item mytour-service-item--teal u-bg-white u-text-center u-mb-2 u-py-5 u-px-4 u-h-100">
+                    <i class="fa fa-2x fa-list-alt u-mx-auto u-mb-4"></i>
+                    <h5 class="u-mb-2">Package Search</h5>
+                    <ul>
+                        <li>Filter by destination or travel experience.</li>
+                        <li>Compare trip duration and estimated price.</li>
+                        <li>Send a booking request for a selected package.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <div class="mytour-service-item mytour-service-item--indigo u-bg-white u-text-center u-mb-2 u-py-5 u-px-4 u-h-100">
+                    <i class="fa fa-2x fa-user-circle u-mx-auto u-mb-4"></i>
+                    <h5 class="u-mb-2">Traveler Account</h5>
+                    <ul>
+                        <li>Review your bookings and their statuses.</li>
+                        <li>Use the available cancellation action.</li>
+                        <li>Post a review after a trip is marked complete.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

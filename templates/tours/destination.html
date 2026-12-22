@@ -1,0 +1,55 @@
+{% extends 'tours/layout.html' %}
+
+{% block page_header %}
+<div class="u-container-fluid mytour-page-header">
+    <div class="u-container">
+        <div class="u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+            <h3 class="u-display-4 u-text-white u-text-uppercase">Destinations Across India</h3>
+            <a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="u-container-fluid u-py-5">
+    <div class="u-container u-pt-5 u-pb-3">
+        <div class="u-text-center u-mb-3 u-pb-3">
+            <h5 class="u-text-primary u-text-uppercase u-text-center">Destination</h5>
+            <h1 class="mytour-destination-page-title">Choose Where You Want to Go</h1>
+        </div>
+        <div class="u-row">
+            {% for destination in destinations %}
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <a class="mytour-destination-card" href="{% url 'destination_detail' destination.slug %}"><h5>{{ destination.name|upper }}</h5><strong>Explore destination</strong></a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<section class="u-container-fluid mytour-experience-guide-section u-py-5">
+    <div class="u-container">
+        <div class="u-text-center u-mb-4">
+            <p class="u-text-primary u-text-uppercase u-mb-2">Find your kind of trip</p>
+            <h2>Plan around the places you want to experience</h2>
+            <p class="mytour-experience-guide-intro">Explore India through the experiences you enjoy most.</p>
+        </div>
+        <div class="u-row">
+            {% for experience in experiences %}
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <a class="mytour-destination-card mytour-experience-guide-card" href="{% url 'tour_packages' %}?experience={{ experience.slug }}">
+                    <i class="fa {{ experience.icon }} mytour-experience-guide-icon" aria-hidden="true"></i>
+                    <h5>{{ experience.title }}</h5>
+                    <p>{{ experience.description }}</p>
+                    <strong>View matching tours</strong>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}

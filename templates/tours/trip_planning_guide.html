@@ -1,0 +1,47 @@
+{% extends 'tours/layout.html' %}
+{% block content %}
+<div class="u-container-fluid mytour-page-header">
+    <div class="u-container">
+        <div class="u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+            <h3 class="u-display-4 u-text-white u-text-uppercase">Trip Planning Guide</h3>
+            <a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+        </div>
+    </div>
+</div>
+
+<article class="u-container-fluid u-py-5">
+    <div class="u-container u-py-4">
+        <div class="u-row u-justify-content-center">
+            <div class="u-col-lg-9">
+                <h2 class="u-text-center u-mb-5">Keep your trip details close at hand</h2>
+                <div class="u-bg-white u-p-4 u-p-md-5 mytour-trip-planning-content">
+                    <p class="u-text-primary u-text-uppercase u-font-weight-bold u-small">MYTOUR travel notes</p>
+                    <h1 class="u-mb-4">A few thoughtful steps make travel easier</h1>
+                    <p class="u-lead mytour-trip-planning-lead">Good planning gives you confidence without filling every moment. Start with what matters most to you, then use the available package and booking details to make a clear plan.</p>
+
+                    <section id="destination-choice" class="u-pt-3">
+                    <h2 class="u-h4">Match the region to your plans</h2>
+                        <p>Think about the experience you want: a heritage visit, a beach break, backwaters, mountain scenery, or time in a historic city. Browse the destinations and compare the matching tour packages before deciding.</p>
+                        <a href="{% url 'destination' %}">Browse destinations <i class="fa fa-arrow-right u-ml-1" aria-hidden="true"></i></a>
+                    </section>
+
+                    <section id="trip-plan" class="u-pt-4">
+                        <h2 class="u-h4">Plan a comfortable pace</h2>
+                        <p>Check each package's itinerary and listed services. Give yourself enough time to move between activities, and keep a little flexibility for rest or an unexpected discovery.</p>
+                        <a href="{% url 'tour_packages' %}">Compare tour packages <i class="fa fa-arrow-right u-ml-1" aria-hidden="true"></i></a>
+                    </section>
+
+                    <section id="before-you-go" class="u-pt-4">
+                        <h2 class="u-h4">Keep the essentials together</h2>
+                        <p>Before departure, review your booking status and travel information in your profile. Keep the booking reference handy, and contact the team if a detail needs clarification.</p>
+                        <a href="{% url 'contact' %}">Contact the travel team <i class="fa fa-arrow-right u-ml-1" aria-hidden="true"></i></a>
+                    </section>
+
+                    <hr class="u-my-4">
+                    <a href="{% url 'travel_ideas' %}"><i class="fa fa-arrow-left u-mr-1" aria-hidden="true"></i> Back to Travel Ideas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'tours/layout.html' %}
+{% block page_header %}
+<div class="u-container-fluid u-p-0 mytour-home-hero-section mytour-home-hero-section--first">
+    <div id="header-carousel" class="u-carousel">
+        <div class="u-carousel-inner">
+            <div class="u-carousel-item u-active">
+                <div class="u-w-100 mytour-home-hero-art mytour-home-hero-art--gradient" aria-hidden="true"></div>
+                <div class="u-carousel-caption u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+                    <div class="mytour-home-hero-copy">
+                        <h1 class="u-display-3 u-text-white u-mb-md-4">Explore India</h1>
+                        <h3 class="u-text-white u-mb-md-4">Explore remarkable destinations, unique experiences and Create unforgettable journeys.</h3>
+                        <a href="{% url 'tour_packages' %}" class="u-btn u-btn-primary u-py-md-3 u-px-md-5 u-mt-2">Explore Tour Packages</a>
+                        <div class="mytour-home-hero-booking-button">
+                            <a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="u-carousel-item">
+                <div class="u-w-100 mytour-home-hero-art mytour-home-hero-art--gradient" aria-hidden="true"></div>
+                <div class="u-carousel-caption u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+                    <div class="mytour-home-hero-copy">
+                        <h1 class="u-display-3 u-text-white u-mb-md-4">Explore India</h1>
+                        <h3 class="u-text-white u-mb-md-4">Discover the diversity of India's destinations, experiences, and tour packages.</h3>
+                        <a href="{% url 'destination' %}" class="u-btn u-btn-primary u-py-md-3 u-px-md-5 u-mt-2">Browse Destinations</a>
+                        <div class="mytour-home-hero-booking-button">
+                            <a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="u-container-fluid u-py-5 mytour-home-about-section">
+    <div class="u-container u-pt-5">
+        <div class="u-row u-align-items-stretch">
+            <div class="u-col-lg-12 u-d-flex">
+                <div class="mytour-home-about-card u-p-4 u-p-md-5 u-h-100">
+                    <h1 class="mytour-home-about-title u-mb-3">Your India Trip, Easier to Plan</h1>
+                    <p class="mytour-home-about-copy">Browse nine destination guides, compare the available tour lengths and estimated prices, then submit a booking linked to your account. MYTOUR keeps the places and trip options you are considering in one place.</p>
+                    <a class="u-btn u-btn-primary u-mt-2" href="{% url 'destination' %}">Explore destinations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="u-container-fluid u-py-5 mytour-home-planning-section">
+    <div class="u-container">
+        <div class="u-row">
+            <div class="u-col-lg-6 u-mb-4">
+                <div class="mytour-home-planning-panel u-h-100">
+                    <p class="mytour-home-planning-eyebrow">A simple way to plan</p>
+                    <h2>Three steps to a trip that suits you</h2>
+                    <ol class="mytour-home-planning-steps">
+                        <li><span class="mytour-home-planning-number">01</span><div><h3>Choose a destination</h3><p>Read about nine Indian states and regions before deciding where to go.</p></div><a href="{% url 'destination' %}" aria-label="Browse destinations"><i class="fa fa-arrow-right" aria-hidden="true"></i></a></li>
+                        <li><span class="mytour-home-planning-number">02</span><div><h3>Compare tour packages</h3><p>Check trip length, experience, and estimated per-person prices.</p></div><a href="{% url 'tour_packages' %}" aria-label="Compare tour packages"><i class="fa fa-arrow-right" aria-hidden="true"></i></a></li>
+                        <li><span class="mytour-home-planning-number">03</span><div><h3>Keep your booking handy</h3><p>Submit a booking through your account and follow its status from your profile.</p></div><a href="{% url 'profile' %}" aria-label="View your profile"><i class="fa fa-arrow-right" aria-hidden="true"></i></a></li>
+                    </ol>
+                </div>
+            </div>
+            <div class="u-col-lg-6 u-mb-4">
+                <div class="u-text-center u-mb-4">
+                    <h5 class="u-text-primary u-text-uppercase u-text-center">MYTOUR At a Glance</h5>
+                    <h2>Check the details before you choose</h2>
+                </div>
+                <div class="u-row">
+                    <div class="u-col-md-6 u-mb-3"><article class="mytour-home-about-card u-p-3 u-h-100"><h5>Destination-Based Estimates</h5><p>Compare estimated per-person prices for the destinations and trip lengths listed in the package catalogue.</p></article></div>
+                    <div class="u-col-md-6 u-mb-3"><article class="mytour-home-about-card u-p-3 u-h-100"><h5>Booking Details Together</h5><p>Sign in to see your submitted bookings, their status, and the actions available for each one.</p></article></div>
+                    <div class="u-col-12 u-mb-3"><article class="mytour-home-about-card u-p-3 u-h-100"><h5>Reviews From Completed Tours</h5><p>Travelers can leave a review from their account after a booking is marked complete.</p></article></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="u-container-fluid u-py-5 mytour-home-services-section">
+    <div class="u-container u-py-4">
+        <div class="u-text-center u-mb-5">
+            <h5 class="u-text-primary u-text-uppercase u-text-center">How to Use the Site</h5>
+            <h1>Plan a Trip With MYTOUR</h1>
+        </div>
+        <div class="u-row">
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4"><article class="mytour-service-item mytour-service-item--sky u-bg-white u-text-center u-py-5 u-px-4 u-h-100"><i class="fa fa-2x fa-map-marked-alt u-mx-auto u-mb-4" aria-hidden="true"></i><h5 class="u-mb-2">Choose a Destination</h5><p>Browse destination guides and explore the places that fit your plans.</p></article></div>
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4"><article class="mytour-service-item mytour-service-item--teal u-bg-white u-text-center u-py-5 u-px-4 u-h-100"><i class="fa fa-2x fa-list-alt u-mx-auto u-mb-4" aria-hidden="true"></i><h5 class="u-mb-2">Compare Tour Packages</h5><p>Review trip length, experience, and estimated price before choosing.</p></article></div>
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4"><article class="mytour-service-item mytour-service-item--indigo u-bg-white u-text-center u-py-5 u-px-4 u-h-100"><i class="fa fa-2x fa-user-circle u-mx-auto u-mb-4" aria-hidden="true"></i><h5 class="u-mb-2">Manage Your Booking</h5><p>Use your profile to check booking status and available actions.</p></article></div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

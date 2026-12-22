@@ -1,0 +1,43 @@
+{% extends 'tours/layout.html' %}
+
+{% block content %}
+<div class="u-container-fluid u-py-5 mytour-traveler-note-page">
+    <div class="u-container">
+        <div class="u-row u-justify-content-center">
+            <div class="u-col-lg-8">
+                <div class="u-bg-white u-p-4 u-p-md-5 u-shadow-sm u-rounded">
+                    <h1 class="u-mb-3">Review your completed tour</h1>
+                    <p>
+                        Rate your experience and share it with other travelers:
+                        <strong>{{ booking.tour_name }}</strong>
+                        {% if booking.destination %}in {{ booking.destination }}{% endif %}.
+                        Your review will appear on the reviews page after you submit it.
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="u-form-group">
+                            {{ form.rating.label_tag }}
+                            {{ form.rating }}
+                            {% for error in form.rating.errors %}
+                                <div class="u-text-danger" role="alert">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="u-form-group">
+                            {{ form.note.label_tag }}
+                            {{ form.note }}
+                            {% for error in form.note.errors %}
+                                <div class="u-text-danger" role="alert">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        {% for error in form.non_field_errors %}
+                            <div class="u-text-danger" role="alert">{{ error }}</div>
+                        {% endfor %}
+                        <button class="u-btn u-btn-primary" type="submit">Publish review</button>
+                        <a class="u-btn u-btn-outline-secondary u-ml-2" href="{% url 'profile' %}">Back to profile</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

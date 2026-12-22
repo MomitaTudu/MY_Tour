@@ -1,0 +1,61 @@
+{% extends 'tours/layout.html' %}
+
+{% block content %}
+
+<main class="mytour-booking-page">
+    <div class="mytour-booking-shell">
+        <section class="mytour-booking-form-card" aria-labelledby="booking-title">
+            <header class="mytour-booking-form-heading">
+                <span class="mytour-booking-form-eyebrow">Plan your next getaway</span>
+                <h1 id="booking-title">Book Your Tour</h1>
+                <p>Choose a destination, package, preferred date, and group size to get started.</p>
+            </header>
+
+            <form method="POST" class="mytour-booking-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="mytour-booking-form-error" role="alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="mytour-booking-field">
+                    <label for="{{ form.destination.id_for_label }}">{{ form.destination.label }}</label>
+                    {{ form.destination }}
+                    <small class="mytour-booking-help" id="id_destination_help">{{ form.destination.help_text }}</small>
+                    <div class="mytour-booking-field-error" id="id_destination_error" role="alert">{% for error in form.destination.errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+                </div>
+
+                <div class="mytour-booking-field">
+                    <label for="{{ form.tour_name.id_for_label }}">{{ form.tour_name.label }}</label>
+                    {{ form.tour_name }}
+                    <small class="mytour-booking-help" id="id_tour_name_help">{{ form.tour_name.help_text }}</small>
+                    <div class="mytour-booking-field-error" id="id_tour_name_error" role="alert">{% for error in form.tour_name.errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+                </div>
+
+                <div class="mytour-booking-field-grid">
+                    <div class="mytour-booking-field">
+                        <label for="{{ form.booking_date.id_for_label }}">{{ form.booking_date.label }}</label>
+                        {{ form.booking_date }}
+                        <small class="mytour-booking-help" id="id_booking_date_help">{{ form.booking_date.help_text }}</small>
+                        <div class="mytour-booking-field-error" id="id_booking_date_error" role="alert">{% for error in form.booking_date.errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+                    </div>
+                    <div class="mytour-booking-field">
+                        <label for="{{ form.guests.id_for_label }}">{{ form.guests.label }}</label>
+                        {{ form.guests }}
+                        <small class="mytour-booking-help" id="id_guests_help">{{ form.guests.help_text }}</small>
+                        <div class="mytour-booking-field-error" id="id_guests_error" role="alert">{% for error in form.guests.errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="mytour-booking-submit">
+                    <i class="fa fa-paper-plane" aria-hidden="true"></i><span>Request Booking</span>
+                </button>
+            </form>
+        </section>
+    </div>
+</main>
+
+{{ packages_by_destination|json_script:"booking-packages-by-destination" }}
+
+{% endblock %}

@@ -1,0 +1,32 @@
+<div class="u-container-fluid u-py-5 mytour-traveler-notes-section">
+    <div class="u-container u-py-5">
+        <div class="u-text-center u-mb-3 u-pb-3">
+            <h5 class="u-text-primary u-text-uppercase u-text-center">Traveler Reviews</h5>
+            <h1>Notes From Completed Trips</h1>
+            <p class="mytour-traveler-notes-intro">Firsthand notes from travelers whose tours have finished</p>
+        </div>
+        <div class="mytour-traveler-notes-carousel">
+            {% for traveler_note in traveler_notes %}
+                <article class="u-text-center">
+                    <div class="mytour-traveler-note-card u-bg-white u-p-4">
+                        {% if traveler_note.rating %}
+                            <p class="mytour-review-rating" aria-label="Rated {{ traveler_note.rating }} out of 5">
+                                {% for star in "12345" %}{% if forloop.counter <= traveler_note.rating %}&#9733;{% else %}&#9734;{% endif %}{% endfor %}
+                                <small>{{ traveler_note.rating }}/5</small>
+                            </p>
+                        {% endif %}
+                        <p class="u-mb-3">{{ traveler_note.note|linebreaksbr }}</p>
+                        <h5 class="u-text-truncate">{{ traveler_note.booking.tour_name }}</h5>
+                        <span>{{ traveler_note.booking.user.first_name|default:"Traveler" }}</span>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="u-text-center">
+                    <div class="mytour-traveler-note-card u-bg-white u-p-4">
+                        <p class="u-mb-0">No reviews yet. Completed travelers can share their experience from their profile.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

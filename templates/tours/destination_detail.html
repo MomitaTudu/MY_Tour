@@ -1,0 +1,62 @@
+{% extends 'tours/layout.html' %}
+{% load humanize %}
+{% block page_header %}
+<div class="u-container-fluid mytour-page-header">
+    <div class="u-container">
+        <div class="u-d-flex u-flex-column u-align-items-center u-justify-content-center">
+            <h3 class="u-display-4 u-text-white u-text-uppercase">{{ destination.state }}</h3>
+<a class="u-btn mytour-site-booking-button u-mt-3" href="{% url 'book_tour' %}">Book a Tour</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="u-container-fluid u-py-5">
+    <div class="u-container u-pt-3 u-pb-2">
+        <div class="u-text-center u-mb-4">
+            <p class="u-text-primary u-text-uppercase u-mb-2">Destination guide</p>
+            <h1>Explore {{ destination.state }}</h1>
+            <p class="mytour-destination-detail-copy u-mx-auto u-mb-0">{{ destination.intro }}</p>
+        </div>
+        <h2 class="u-text-center u-mb-4">Things to explore</h2>
+        <div class="u-row">
+            {% for highlight in destination.highlights %}
+            <div class="u-col-lg-4 u-col-md-6 u-mb-4">
+                <div class="mytour-destination-card mytour-state-highlight-card">
+                    <i class="fa fa-map-marked-alt" aria-hidden="true"></i>
+                    <h5>{{ highlight }}</h5>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="u-container-fluid u-py-5 u-bg-light">
+    <div class="u-container">
+        <div class="u-text-center u-mb-4">
+            <p class="u-text-primary u-text-uppercase u-mb-2">Plan your visit</p>
+            <h2>Packages for {{ destination.state }}</h2>
+            <p>Choose from tours connected to this destination.</p>
+        </div>
+        <div class="u-row u-justify-content-center">
+            {% for package in destination.packages %}
+            <div class="u-col-lg-5 u-col-md-8 u-mb-4">
+                <div class="mytour-package-item mytour-state-package-card u-h-100">
+                    <div class="u-p-4">
+                        <h5 class="u-mb-3">{{ package.name }}</h5>
+                        <p class="u-mb-3"><i class="fa fa-map-marker-alt u-text-primary u-mr-2"></i>{{ package.destination }} <span class="u-mx-2">&middot;</span> {{ package.days }} days</p>
+                        <p class="u-h5 u-mb-0">&#8377;{{ package.price|intcomma }}</p>
+                        <small class="u-d-block u-mb-3">per person</small>
+                        <a class="u-btn u-btn-primary" href="{% url 'book_tour' %}?destination={{ package.destination|urlencode }}&amp;tour_name={{ package.name|urlencode }}">Plan this tour</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% include "tours/partials/traveler_notes.html" %}
+{% endblock %}

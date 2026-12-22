@@ -1,0 +1,88 @@
+{% extends 'tours/layout.html' %}
+
+{% block content %}
+
+<div class="u-container-fluid mytour-booking-page u-py-5">
+    <div class="u-container mytour-profile-edit-container">
+        <nav class="mytour-profile-edit-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'profile' %}">My profile</a>
+            <span aria-hidden="true">/</span>
+            <span>Edit details</span>
+        </nav>
+
+        <div class="u-row u-justify-content-center">
+            <div class="u-col-xl-10">
+                <section class="mytour-profile-edit-card">
+                    <header class="mytour-profile-edit-header">
+                        <div class="mytour-profile-edit-avatar" aria-hidden="true">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <div>
+                            <span class="mytour-profile-edit-eyebrow">Account settings</span>
+                            <h1>Edit your profile</h1>
+                            <p>Keep your contact details up to date.</p>
+                        </div>
+                    </header>
+
+                    <div class="mytour-profile-edit-body">
+                        <aside class="mytour-profile-edit-account">
+                            <span class="mytour-profile-edit-label">Signed in as</span>
+                            <strong>{{ request.user.username }}</strong>
+                            <p>Your username is used to sign in and can’t be changed here.</p>
+                        </aside>
+
+                        <form method="POST" class="mytour-profile-edit-form">
+                            {% csrf_token %}
+                            {% if user_form.non_field_errors or profile_form.non_field_errors %}
+                                <div class="u-alert u-alert-danger" role="alert">
+                                    {{ user_form.non_field_errors }}
+                                    {{ profile_form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="u-form-row">
+                                <div class="u-form-group u-col-md-6">
+                                    <label for="{{ user_form.first_name.id_for_label }}">First name</label>
+                                    {{ user_form.first_name }}
+                                    {% for error in user_form.first_name.errors %}
+                                        <div class="mytour-booking-field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="u-form-group u-col-md-6">
+                                    <label for="{{ user_form.last_name.id_for_label }}">Last name</label>
+                                    {{ user_form.last_name }}
+                                    {% for error in user_form.last_name.errors %}
+                                        <div class="mytour-booking-field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <div class="u-form-group">
+                                <label for="{{ user_form.email.id_for_label }}">Email address</label>
+                                {{ user_form.email }}
+                                {% for error in user_form.email.errors %}
+                                    <div class="mytour-booking-field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="u-form-group">
+                                <label for="{{ profile_form.phone.id_for_label }}">Phone number</label>
+                                {{ profile_form.phone }}
+                                {% for error in profile_form.phone.errors %}
+                                    <div class="mytour-booking-field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mytour-profile-edit-actions">
+                                <button type="submit" class="u-btn u-btn-primary mytour-booking-submit">Save changes</button>
+                                <a class="mytour-profile-edit-cancel" href="{% url 'profile' %}">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
